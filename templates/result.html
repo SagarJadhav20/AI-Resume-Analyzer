@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+    <h1>AI Resume Analyzer</h1>
+
+    <h2>Candidate Name: {{ analysis.get('candidate_name', 'N/A') }}</h2>
+
+    <div class="result">
+
+        <h3>Resume Score: {{ analysis.get('resume_score', 'N/A') }}/100</h3>
+
+        {% if analysis.get('resume_score', 0)|int >= 70 %}
+            <h2 style="color:green;"> Selected for Next Round</h2>
+        {% else %}
+            <h2 style="color :red;"> Rejected</h2>
+        {% endif %}
+
+        <p><strong>ATS Score:</strong> {{ analysis.get('ats_score', 'N/A') }}/100</p>
+
+        <hr>
+
+        <h3>Technical Skills</h3>
+        <ul>
+        {% for skill in analysis.get('technical_skills', []) %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+        </ul>
+
+        <h3>Missing Skills</h3>
+        <ul>
+        {% for skill in analysis.get('missing_skills', []) %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+        </ul>
+
+        <h3>Strengths</h3>
+        <ul>
+        {% for item in analysis.get('strengths', []) %}
+            <li>{{ item }}</li>
+        {% endfor %}
+        </ul>
+
+        <h3>Weaknesses</h3>
+        <ul>
+        {% for item in analysis.get('weaknesses', []) %}
+            <li>{{ item }}</li>
+        {% endfor %}
+        </ul>
+
+        <h3>Suggestions</h3>
+        <ul>
+        {% for item in analysis.get('suggestions', []) %}
+            <li>{{ item }}</li>
+        {% endfor %}
+        </ul>
+
+        <h3>Interview Questions</h3>
+        <ul>
+        {% for item in analysis.get('interview_questions', []) %}
+            <li>{{ item }}</li>
+        {% endfor %}
+        </ul>
+
+    </div>
+
+    <br>
+
+    <a href="/">
+        <button>Analyze Another Resume</button>
+    </a>
+
+</div>
+
+</body>
+</html>
